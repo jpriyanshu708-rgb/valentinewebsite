@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Aditi 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    height: 100svh;
+    background: radial-gradient(circle at top, #080808, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* ambient glow */
+body::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle, rgba(255,77,109,0.08), transparent 60%);
+    animation: glowMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+    from { transform: translate(-4%, -4%); }
+    to { transform: translate(4%, 4%); }
+}
+
+.container {
+    width: 92%;
+    max-width: 380px;
+    padding: 30px 22px;
+    text-align: center;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 0 40px rgba(255, 0, 90, 0.35);
+    backdrop-filter: blur(14px);
+    animation: fadeIn 1.6s ease;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+p {
+    font-size: 1rem;
+    opacity: 0.85;
+    line-height: 1.6;
+    min-height: 110px;
+}
+
+.buttons {
+    position: relative;
+    height: 90px;
+    margin-top: 18px;
+}
+
+button {
+    padding: 12px 28px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yes {
+    left: 12%;
+    background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+    color: #fff;
+    box-shadow: 0 0 22px rgba(255, 77, 109, 0.9);
+    animation: breathe 2s infinite;
+}
+
+@keyframes breathe {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+#no {
+    left: 55%;
+    background: #111;
+    color: #aaa;
+    border: 1px solid #333;
+}
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 16px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(110svh) scale(0.6); }
+    to { transform: translateY(-10svh) scale(1.2); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Scott_Holmes_Music/Happy_Music/Scott_Holmes_Music_-_04_-_Our_Big_Adventure.mp3">
+</audio>
+
+<div class="hearts"></div>
+
+<div class="container">
+    <h1>Aditi 🖤</h1>
+    <p id="typeText"></p>
+
+    <div class="buttons">
+        <button id="yes">YES 💖</button>
+        <button id="no">NO 🙈</button>
+    </div>
+</div>
+
+<script>
+/* typing effect */
+const text = `Shayad yeh thoda filmy lage…
+par jab baat tumhari ho,
+toh har cheez special lagti hai ✨
+
+Will you be my Valentine? 🌹`;
+
+let i = 0;
+const speed = 38;
+const typeText = document.getElementById("typeText");
+
+(function type() {
+    if (i < text.length) {
+        typeText.innerHTML += text.charAt(i++);
+        setTimeout(type, speed);
+    }
+})();
+
+/* music on first tap */
+document.body.addEventListener("touchstart", () => {
+    document.getElementById("bgMusic").play();
+}, { once: true });
+
+/* NO button escape (mobile safe) */
+const noBtn = document.getElementById("no");
+const container = document.querySelector(".container");
+
+function moveNo() {
+    const maxX = container.clientWidth - noBtn.offsetWidth;
+    const maxY = 70;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("mouseover", moveNo);
+
+/* YES click */
+document.getElementById("yes").addEventListener("click", () => {
+    document.body.innerHTML = `
+    <div style="
+        height:100svh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:black;
+        color:white;
+        text-align:center;
+        padding:28px;
+        animation: fadeIn 1.2s ease;
+    ">
+        <h1 style="font-size:2.6rem;">She said YES 💖</h1>
+        <p style="margin-top:15px; font-size:1.1rem; line-height:1.6;">
+            Aditi, tum meri life ka
+            sabse khoobsurat part ho 🥺<br><br>
+            Har Valentine, sirf tum 🌙
+        </p>
+    </div>`;
+});
+
+/* floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+    document.querySelector(".hearts").appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 320);
+</script>
+
+</body>
+</html>
